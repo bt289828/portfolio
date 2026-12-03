@@ -20,7 +20,7 @@ export function SectionHeading({
     <Reveal className="mb-12 md:mb-16">
       <p className="mb-5 flex items-center gap-3 font-mono text-xs text-fg-3">
         <span className="text-signal">{index}</span>
-        <span className="h-px w-8 bg-line-2" aria-hidden />
+        <span className="h-px w-8 reveal-grow-x bg-signal/60" aria-hidden />
         <span>~/bharat/{file}</span>
       </p>
       <h2 className="max-w-3xl text-4xl font-medium tracking-tight text-balance text-fg md:text-6xl">{title}</h2>

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail } from "lucide-react";
-import { profile } from "@/content/profile";
-import { GitHubIcon, HackerRankIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { certification, profile } from "@/content/profile";
+import { GitHubIcon, GoogleIcon, HackerRankIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import { CopyEmailButton } from "./CopyEmailButton";
 
@@ -8,6 +8,7 @@ const links = [
   { label: "GitHub", sub: `@${profile.handle}`, href: profile.links.github, Icon: GitHubIcon },
   { label: "LinkedIn", sub: "in/bharatsinghdev", href: profile.links.linkedin, Icon: LinkedInIcon },
   { label: "HackerRank", sub: profile.handle, href: profile.links.hackerrank, Icon: HackerRankIcon },
+  { label: "Google Cloud", sub: `${certification.name} cert`, href: certification.url, Icon: GoogleIcon },
 ] as const;
 
 export function Contact() {
@@ -56,7 +57,7 @@ export function Contact() {
       <Reveal>
         <ul
           role="list"
-          className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3"
+          className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
         >
           {links.map(({ label, sub, href, Icon }) => (
             <li key={label}>

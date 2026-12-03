@@ -71,7 +71,7 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
       id={`project-${project.slug}`}
       aria-labelledby={`project-${project.slug}-title`}
       className={cn(
-        "flex h-full flex-col rounded-3xl border bg-panel/50 p-6 transition-colors md:p-8",
+        "flex h-full card-lift flex-col rounded-3xl border bg-panel/50 p-6 md:p-8",
         featured ? "border-signal/30 hover:border-signal/50" : "border-line hover:border-line-2",
       )}
     >

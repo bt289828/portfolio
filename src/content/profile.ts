@@ -47,9 +47,9 @@ export const profile = {
    * Optional headshot in /public (e.g. "/bharat.jpg"). Until one is added the
    * profile card shows a monogram.
    */
-  photo: undefined as string | undefined,
+  photo: "/bharat.webp" as string | undefined,
   /** Optional résumé PDF in /public (e.g. "/bharat-resume.pdf"). The button only renders when set. */
-  resumeUrl: undefined as string | undefined,
+  resumeUrl: "/bharat-resume.pdf" as string | undefined,
   intro:
     "I build web applications end to end — from the database schema and APIs to the interface people actually use. Five years in, I work across Angular, React, Next.js, Node.js and NestJS.",
   about: [
@@ -247,7 +247,7 @@ export const projectFilters: readonly { id: ProjectTag | "all"; label: string }[
   { id: "payments", label: "Payments" },
 ];
 
-export type SkillGroupId = "frontend" | "backend" | "data" | "cloud" | "integrations" | "workflow";
+export type SkillGroupId = "frontend" | "backend" | "data" | "cloud" | "integrations" | "architecture" | "workflow";
 
 export interface SkillGroup {
   id: SkillGroupId;
@@ -311,6 +311,23 @@ export const skillGroups: readonly SkillGroup[] = [
     title: "Integrations & AI",
     caption: "Money, data and models",
     items: ["Stripe", "Quilt", "OpenAI API", "Generative AI", "Copilot", "Claude"],
+  },
+  {
+    id: "architecture",
+    title: "Architecture & Concepts",
+    caption: "The patterns behind the code",
+    items: [
+      "Multi-tenancy",
+      "REST API design",
+      "Auth & RBAC",
+      "Payments & subscriptions",
+      "Media storage & CDN",
+      "Background jobs & queues",
+      "Scheduling & conflict detection",
+      "Performance optimisation",
+      "Responsive design",
+      "Component-based UI",
+    ],
   },
   {
     id: "workflow",
@@ -381,7 +398,63 @@ export const certification = {
   issuer: "Google Cloud",
   date: "Sep 2025",
   url: profile.links.credly,
+  summary:
+    "Validates understanding of generative AI concepts, Google Cloud's AI offerings, and how to apply gen-AI responsibly in business.",
 } as const;
+
+/** Industries/problem spaces shipped in, each mapped to the tech and concepts used. */
+export interface Domain {
+  id: string;
+  title: string;
+  text: string;
+  tech: readonly string[];
+  projects: readonly string[];
+}
+
+export const domains: readonly Domain[] = [
+  {
+    id: "saas",
+    title: "Multi-tenant SaaS & CMS",
+    text: "Tenant-isolated data models, role-based access, media pipelines and scheduled content for digital-signage fleets.",
+    tech: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "AWS S3", "CloudFront", "OAuth"],
+    projects: ["signage-cms"],
+  },
+  {
+    id: "fintech",
+    title: "Fintech & Payments",
+    text: "Subscription billing, bank and transaction data ingestion, and credit-score workflows for a US market product.",
+    tech: ["Stripe", "Quilt", "NestJS", "PostgreSQL", "Next.js", "shadcn/ui"],
+    projects: ["credit-scoring"],
+  },
+  {
+    id: "ai",
+    title: "AI-powered Products",
+    text: "OpenAI-driven cost estimation, project analysis and reporting embedded in day-to-day workflows.",
+    tech: ["OpenAI API", "Angular 17", "Node.js", "MongoDB", "Docker"],
+    projects: ["ai-construction"],
+  },
+  {
+    id: "operations",
+    title: "Operations & Scheduling",
+    text: "Recurring orders, staff allocation, availability and conflict-free scheduling for service businesses.",
+    tech: ["Angular", "Node.js", "MongoDB", "Mongoose", "Angular Material"],
+    projects: ["one-heart"],
+  },
+  {
+    id: "construction",
+    title: "Construction Tech",
+    text: "Project tracking, collaboration and progress dashboards for construction teams.",
+    tech: ["Angular 14", "RxJS", "Angular Material", "REST APIs"],
+    projects: ["construction-web", "ai-construction"],
+  },
+  {
+    id: "hr",
+    title: "HR & Recruitment",
+    text: "Job postings, candidate tracking, search and hiring pipelines.",
+    tech: ["Angular 13", "Node.js", "MongoDB", "Bootstrap"],
+    projects: ["recruitment"],
+  },
+];
 
 export const education = [
   {

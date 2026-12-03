@@ -38,7 +38,7 @@ src/
 ├── components/
 │   ├── site/            # Nav, Footer, CommandPalette, Providers
 │   ├── sections/        # Hero, About, Stack (Skills), Projects, Architecture, Experience, Terminal, Contact
-│   └── ui/              # Avatar, Counter, Reveal, SectionHeading, LiveClock, BrandIcons
+│   └── ui/              # Counter, Reveal, SectionHeading, LiveClock, TypeRotator, BrandIcons
 ├── content/profile.ts   # single source of truth for all content
 └── lib/                 # site URL resolution, className helper
 ```
@@ -50,5 +50,8 @@ Vercel URL is used for canonical links and OG metadata.
 
 ## Personalising
 
-- **Photo:** drop a square image into `public/` (e.g. `public/bharat.jpg`) and set `photo: "/bharat.jpg"` in `src/content/profile.ts`.
-- **Résumé:** drop the PDF into `public/` and set `resumeUrl` — a "Download résumé" button appears in the hero.
+- **Photo:** `public/bharat.webp`, referenced by `photo` in `src/content/profile.ts`. The social card uses a
+  square crop at `assets/og-photo.jpg`.
+- **Résumé:** `public/bharat-resume.pdf`, referenced by `resumeUrl`. It is public, so keep personal details you
+  don't want indexed out of it.
+- **Certification & domains:** `certification` and `domains` in `src/content/profile.ts` drive the Skills section.

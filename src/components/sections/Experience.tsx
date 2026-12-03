@@ -1,11 +1,11 @@
-import { Award, Briefcase, GraduationCap } from "lucide-react";
+import { Briefcase, GraduationCap } from "lucide-react";
 import type { ReactNode } from "react";
-import { certification, education, experience, projects } from "@/content/profile";
+import { education, experience, projects } from "@/content/profile";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading, Serif } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 
-/** Career timeline: work first, then certification and education. */
+/** Career timeline: work first, then education. */
 export function Experience() {
   const chronological = [...projects].sort((a, b) => b.start.localeCompare(a.start));
 
@@ -27,10 +27,15 @@ export function Experience() {
 
       <div className="relative">
         <span className="absolute top-3 bottom-3 left-[19px] w-px bg-line-2 md:left-[23px]" aria-hidden />
+        {/* Signal-coloured progress line that draws itself as the timeline scrolls past. */}
+        <span
+          className="absolute top-3 bottom-3 left-[19px] w-px draw-y bg-gradient-to-b from-signal via-signal/60 to-transparent md:left-[23px]"
+          aria-hidden
+        />
         <ol role="list" className="relative space-y-6 md:space-y-8">
           {experience.map((job) => (
             <TimelineItem key={job.hash} icon={<Briefcase size={16} />} current>
-              <article className="rounded-3xl border border-line bg-panel/50 p-6 md:p-8">
+              <article className="card-lift rounded-3xl border border-line bg-panel/50 p-6 md:p-8">
                 <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                   <div>
                     <h3 className="text-2xl font-semibold tracking-tight text-fg md:text-3xl">{job.role}</h3>
@@ -72,25 +77,6 @@ export function Experience() {
               </article>
             </TimelineItem>
           ))}
-
-          <TimelineItem icon={<Award size={16} />}>
-            <a
-              href={certification.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block rounded-3xl border border-line bg-panel/30 p-6 transition-colors hover:border-signal/40 md:p-8"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <h3 className="text-xl font-semibold text-fg">{certification.name} Certification</h3>
-                <p className="font-mono text-sm text-fg-3">{certification.date}</p>
-              </div>
-              <p className="mt-1 text-fg-2">{certification.issuer}</p>
-              <p className="mt-3 font-mono text-xs text-signal opacity-80 transition-opacity group-hover:opacity-100">
-                Verify credential <span aria-hidden>↗</span>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </p>
-            </a>
-          </TimelineItem>
 
           {education.map((e) => (
             <TimelineItem key={e.school} icon={<GraduationCap size={16} />}>

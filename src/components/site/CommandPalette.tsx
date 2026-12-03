@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowUpRight, Copy, CornerDownLeft, Hash, Search } from "lucide-react";
+import { ArrowUpRight, Copy, CornerDownLeft, Download, Hash, Search } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { profile, projects, sections } from "@/content/profile";
-import { GitHubIcon, HackerRankIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { certification, profile, projects, sections } from "@/content/profile";
+import { GitHubIcon, GoogleIcon, HackerRankIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { goToSection } from "@/lib/scroll";
@@ -81,6 +81,23 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           if (ok) setCloseSoon(true);
         },
       },
+      ...(profile.resumeUrl
+        ? [
+            {
+              id: "resume",
+              group: "Actions" as const,
+              label: "Download résumé",
+              hint: "PDF",
+              icon: <Download size={15} />,
+              run: () => {
+                const a = document.createElement("a");
+                a.href = profile.resumeUrl!;
+                a.download = "Bharat-Resume.pdf";
+                a.click();
+              },
+            },
+          ]
+        : []),
       {
         id: "github",
         group: "Links",
@@ -101,6 +118,14 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         label: "Open HackerRank",
         icon: <HackerRankIcon size={15} />,
         run: () => openExternal(profile.links.hackerrank),
+      },
+      {
+        id: "certification",
+        group: "Links",
+        label: "View Google Cloud certification",
+        hint: certification.name,
+        icon: <GoogleIcon size={15} />,
+        run: () => openExternal(certification.url),
       },
     ],
     [],

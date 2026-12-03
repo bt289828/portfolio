@@ -55,6 +55,42 @@
       translate: -8px 0;
     }
   }
+  @keyframes letter {
+    from {
+      opacity: 0;
+      translate: 0 0.35em;
+      filter: blur(6px);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+  @keyframes grow-x {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes progress {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+  @keyframes grow-y {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
   @keyframes rise {
     from {
       opacity: 0.15;
@@ -168,7 +204,7 @@
     inset: 0;
     border-radius: inherit;
     background: inherit;
-    animation: ping 2s ease-out infinite;
+    animation: ping 2s ease-out 2; /* bounded: stops within 5s (WCAG 2.2.2) */
   }
 }
 
@@ -187,9 +223,67 @@
   }
 }
 
-/* WCAG 2.2.2 — visitor-controlled pause for every looping decoration. */
-/* Only infinite loops are paused — one-shot entrance animations must always finish. */
-:root[data-motion="paused"] :is(.animate-marquee, .animate-flow, .animate-blink),
-:root[data-motion="paused"] .animate-pulse-dot::after {
-  animation-play-state: paused !important;
+/* ───────────────────── Scroll-driven motion (CSS only) ─────────────────────
+ * All of these are progressive: without `animation-timeline` support, or with
+ * reduced motion, content simply renders in its final state.
+ */
+@utility reveal-pop {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@utility reveal-grow-x {
+  transform-origin: left;
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+  }
+}
+
+/* Timeline line that draws as its container scrolls through the viewport. */
+@utility draw-y {
+  transform-origin: top;
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 10% exit 60%;
+    }
+  }
+}
+
+/* Reading-progress bar driven by page scroll. */
+@utility scroll-progress {
+  transform-origin: left;
+  scale: 0 1;
+  @supports (animation-timeline: scroll()) {
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Hover lift for cards — transform + shadow only. */
+@utility card-lift {
+  transition:
+    translate 0.35s var(--ease-out-expo),
+    border-color 0.35s,
+    box-shadow 0.35s;
+  &:hover {
+    translate: 0 -4px;
+    border-color: var(--color-line-2);
+    box-shadow: 0 24px 60px -30px rgb(200 255 61 / 0.25);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      translate: none;
+    }
+  }
 }
