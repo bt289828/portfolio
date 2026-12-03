@@ -362,20 +362,13 @@ export interface Milestone {
 /** My tech journey, newest first — scrolling down goes back in time. */
 export const journey: readonly Milestone[] = [
   {
-    when: "Today",
-    title: "Latest Angular, React & Next.js",
-    text: "Keeping pace with signals-first, zoneless Angular and the React 19 / Next.js App Router era — this site runs on it.",
-    front: ["Angular (latest)", "Signals", "Zoneless", "@defer", "React 19", "Next.js App Router", "Server Components"],
-    back: ["NestJS", "Node.js", "PostgreSQL", "AWS"],
-    now: true,
-  },
-  {
-    when: "2026",
+    when: "2026 — Now",
     title: "Multi-tenant SaaS on Next.js + NestJS",
     text: "Digital Signage CMS — tenant-isolated data, role-based access, media pipelines and scheduled content.",
     front: ["Next.js", "TypeScript"],
     back: ["NestJS", "Prisma", "PostgreSQL", "AWS S3", "CloudFront", "OAuth 2.0", "JWT"],
     project: "signage-cms",
+    now: true,
   },
   {
     when: "2025",
