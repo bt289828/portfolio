@@ -99,20 +99,22 @@ export function Nav() {
         </a>
 
         <ul className="hidden items-center gap-1 rounded-full border border-line bg-panel p-1 md:flex">
-          {sections.slice(1).map((s) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                aria-current={active === s.id ? "location" : undefined}
-                className={cn(
-                  "relative block rounded-full px-4 py-1.5 font-mono text-xs transition-colors",
-                  active === s.id ? "bg-fg text-ink" : "text-fg-2 hover:text-fg",
-                )}
-              >
-                {s.label}
-              </a>
-            </li>
-          ))}
+          {sections
+            .filter((s) => s.nav)
+            .map((s) => (
+              <li key={s.id}>
+                <a
+                  href={`#${s.id}`}
+                  aria-current={active === s.id ? "location" : undefined}
+                  className={cn(
+                    "relative block rounded-full px-4 py-1.5 font-mono text-xs transition-colors",
+                    active === s.id ? "bg-fg text-ink" : "text-fg-2 hover:text-fg",
+                  )}
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
         </ul>
 
         <div className="flex items-center gap-2">

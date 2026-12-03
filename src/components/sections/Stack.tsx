@@ -33,18 +33,18 @@ const span: Record<SkillGroupId, string> = {
 
 export function Stack() {
   return (
-    <section id="stack" aria-labelledby="stack-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+    <section id="skills" aria-labelledby="skills-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
       <SectionHeading
-        index="01"
-        file="stack.ts"
+        index="02"
+        file="skills.ts"
         title={
-          <span id="stack-title">
-            A full-stack toolkit, <Serif>battle-tested</Serif> in production.
+          <span id="skills-title">
+            Skills &amp; tools I <Serif>use every day.</Serif>
           </span>
         }
       >
-        Numbers beside a technology show how many of the projects below shipped with it — counted from the project data,
-        not self-rated.
+        Everything I&apos;ve used to ship real products. The ×N next to a technology is how many of my projects below
+        were built with it.
       </SectionHeading>
 
       <div className="grid gap-4 md:grid-cols-3">

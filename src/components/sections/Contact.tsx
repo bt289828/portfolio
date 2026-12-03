@@ -19,7 +19,7 @@ export function Contact() {
     >
       <Reveal>
         <p className="mb-6 flex items-center gap-3 font-mono text-xs text-fg-3">
-          <span className="text-signal">05</span>
+          <span className="text-signal">06</span>
           <span className="h-px w-8 bg-line-2" aria-hidden />
           <span>~/bharat/contact.sh</span>
         </p>
@@ -27,10 +27,14 @@ export function Contact() {
           id="contact-title"
           className="text-5xl leading-[0.95] font-medium tracking-tight text-balance text-fg md:text-8xl"
         >
-          Have a hard problem?
+          Let&apos;s build something
           <br />
-          <em className="font-serif font-normal text-signal italic">Let&apos;s ship it.</em>
+          <em className="font-serif font-normal text-signal italic">together.</em>
         </h2>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg-2">
+          I&apos;m open to senior full-stack roles. If you&apos;re hiring or have a project in mind, my inbox is open —
+          I usually reply within a day.
+        </p>
       </Reveal>
 
       <Reveal className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center">

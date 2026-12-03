@@ -65,14 +65,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         icon: <ArrowUpRight size={15} />,
         run: () => {
           window.dispatchEvent(new CustomEvent("portfolio:select-project", { detail: p.slug }));
-          // Let the explorer re-render with the new selection before moving focus to it.
-          requestAnimationFrame(() => {
-            // The detail renders inline on mobile and as a side panel on desktop — focus the visible one.
-            const title = [...document.querySelectorAll<HTMLElement>("[data-project-title]")].find(
-              (el) => el.offsetParent !== null,
-            );
-            goToSection("work", title);
-          });
+          // Let the grid clear any active filter before scrolling to the card.
+          requestAnimationFrame(() => goToSection("projects", document.getElementById(`project-${p.slug}-title`)));
         },
       })),
       {
@@ -109,7 +103,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         run: () => openExternal(profile.links.hackerrank),
       },
     ],
-    [onClose],
+    [],
   );
 
   const filtered = useMemo(() => {

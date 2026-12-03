@@ -8,7 +8,8 @@ Built from scratch — no templates, no UI kits.
 
 - **⌘K command palette** — keyboard-first navigation built on the native `<dialog>` (focus trap, Esc, inert background for free).
 - **Interactive terminal** — a working shell over the portfolio data: `help`, `ls`, `cat <project>`, `stack`, `angular`, tab-completion and history.
-- **Project explorer** — filter by technology and inspect each project's request flow as a live architecture pipeline.
+- **Personal first** — hero with profile card, About me, project cards with what I built, and a career timeline.
+- **Project cards** — filter by technology; expand "How it's built" to see each project's request flow as a live architecture pipeline.
 - **Data-driven** — every word lives in [`src/content/profile.ts`](src/content/profile.ts); skill "×N" badges are computed from project data, not self-rated.
 - **Angular lineage** — AngularJS → v10 … v18 → today's signals-first, zoneless Angular.
 - **Static by default** — every route is prerendered (`○`) under Cache Components; OG image, sitemap, robots and JSON-LD generated at build.
@@ -36,8 +37,8 @@ src/
 ├── app/                 # layout, page, OG image, sitemap, robots, icon, 404
 ├── components/
 │   ├── site/            # Nav, Footer, CommandPalette, Providers
-│   ├── sections/        # Hero, Metrics, Stack, Projects, Architecture, Experience, Terminal, Contact
-│   └── ui/              # Reveal, SectionHeading, LiveClock, BrandIcons
+│   ├── sections/        # Hero, About, Stack (Skills), Projects, Architecture, Experience, Terminal, Contact
+│   └── ui/              # Avatar, Counter, Reveal, SectionHeading, LiveClock, BrandIcons
 ├── content/profile.ts   # single source of truth for all content
 └── lib/                 # site URL resolution, className helper
 ```
@@ -46,3 +47,8 @@ src/
 
 Deployed on Vercel. Set `NEXT_PUBLIC_SITE_URL` once a custom domain is attached; otherwise the production
 Vercel URL is used for canonical links and OG metadata.
+
+## Personalising
+
+- **Photo:** drop a square image into `public/` (e.g. `public/bharat.jpg`) and set `photo: "/bharat.jpg"` in `src/content/profile.ts`.
+- **Résumé:** drop the PDF into `public/` and set `resumeUrl` — a "Download résumé" button appears in the hero.

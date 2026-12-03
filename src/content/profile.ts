@@ -42,6 +42,39 @@ export const profile = {
   summary:
     "Full stack developer with 5 years of shipping scalable web applications across Angular, React, Next.js, Node.js and NestJS. I own features from the PostgreSQL schema to the pixel — REST APIs, business logic, auth, payments, media delivery on AWS S3 + CloudFront — and I care about performance, clean architecture and teams that ship.",
   availability: "Open to senior full-stack roles",
+  currentRole: { title: "Full Stack Developer", company: "Cloud Analogy" },
+  /**
+   * Optional headshot in /public (e.g. "/bharat.jpg"). Until one is added the
+   * profile card shows a monogram.
+   */
+  photo: undefined as string | undefined,
+  /** Optional résumé PDF in /public (e.g. "/bharat-resume.pdf"). The button only renders when set. */
+  resumeUrl: undefined as string | undefined,
+  intro:
+    "I build web applications end to end — from the database schema and APIs to the interface people actually use. Five years in, I work across Angular, React, Next.js, Node.js and NestJS.",
+  about: [
+    "I'm a full stack developer based in Noida, India, currently at Cloud Analogy, where I've spent the last five years taking products from a blank repo to production.",
+    "Most of my work lives where frontend and backend meet: designing PostgreSQL and MongoDB data models, writing the NestJS or Node.js APIs and business logic on top of them, and building the Angular or Next.js interfaces that sit in front. I've shipped multi-tenant SaaS, Stripe-powered fintech, scheduling engines and OpenAI-assisted tools.",
+    "I care about clean architecture, fast pages and code the next developer can read. I also enjoy the people side: mentoring juniors, tightening sprint processes and getting teams to ship with fewer bugs.",
+  ],
+  strengths: [
+    {
+      title: "Frontend craft",
+      text: "Angular (AngularJS → v18), React & Next.js — reusable components, dashboards, responsive UI.",
+    },
+    {
+      title: "Backend & APIs",
+      text: "NestJS, Node.js & Express — REST APIs, auth (JWT, OAuth), business logic, Prisma & Mongoose.",
+    },
+    {
+      title: "Cloud & delivery",
+      text: "AWS S3, CloudFront, EC2, SES, SQS, Docker and CI/CD — shipping and running what I build.",
+    },
+    {
+      title: "Team & process",
+      text: "Mentoring juniors and driving Agile delivery — faster resolutions, higher sprint velocity.",
+    },
+  ],
   links: {
     github: "https://github.com/bt289828",
     linkedin: "https://www.linkedin.com/in/bharatsinghdev/",
@@ -366,12 +399,13 @@ export const education = [
 ] as const;
 
 export const sections = [
-  { id: "top", label: "Home" },
-  { id: "stack", label: "Stack" },
-  { id: "work", label: "Work" },
-  { id: "experience", label: "Experience" },
-  { id: "terminal", label: "Terminal" },
-  { id: "contact", label: "Contact" },
+  { id: "top", label: "Home", nav: false },
+  { id: "about", label: "About", nav: true },
+  { id: "skills", label: "Skills", nav: true },
+  { id: "projects", label: "Projects", nav: true },
+  { id: "experience", label: "Experience", nav: true },
+  { id: "terminal", label: "Terminal", nav: false },
+  { id: "contact", label: "Contact", nav: true },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];

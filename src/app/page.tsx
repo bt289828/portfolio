@@ -1,9 +1,9 @@
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { Metrics } from "@/components/sections/Metrics";
+import { About } from "@/components/sections/About";
 import { Stack } from "@/components/sections/Stack";
-import { ProjectExplorer } from "@/components/sections/Projects";
+import { ProjectGrid } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
 import { Terminal } from "@/components/sections/Terminal";
 import { Contact } from "@/components/sections/Contact";
@@ -18,24 +18,28 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <Metrics />
+        <About />
         <Stack />
 
-        <section id="work" aria-labelledby="work-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+        <section
+          id="projects"
+          aria-labelledby="projects-title"
+          className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32"
+        >
           <SectionHeading
-            index="02"
+            index="03"
             file="projects/"
             title={
-              <span id="work-title">
-                Selected work — <Serif>architected,</Serif> not just assembled.
+              <span id="projects-title">
+                Things I&apos;ve <Serif>built.</Serif>
               </span>
             }
           >
-            {numberWord(projectCount)} production platforms, from multi-tenant SaaS to fintech and AI. Pick one to
-            inspect its request flow, what I built, and the stack it shipped on.
+            {numberWord(projectCount)} production platforms I&apos;ve worked on — multi-tenant SaaS, fintech, AI tools
+            and business apps — and what I personally built on each.
           </SectionHeading>
           <Reveal>
-            <ProjectExplorer />
+            <ProjectGrid />
           </Reveal>
         </section>
 
@@ -47,7 +51,7 @@ export default function Home() {
           className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32"
         >
           <SectionHeading
-            index="04"
+            index="05"
             file="terminal"
             title={
               <span id="terminal-title">
@@ -55,7 +59,7 @@ export default function Home() {
               </span>
             }
           >
-            A real, working shell over this portfolio&apos;s data. Start with{" "}
+            A small easter egg: a working shell for exploring my portfolio. Start with{" "}
             <code className="font-mono text-signal">help</code>.
           </SectionHeading>
           <Reveal>
