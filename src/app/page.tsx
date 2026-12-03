@@ -6,6 +6,7 @@ import { Stack } from "@/components/sections/Stack";
 import { ProjectGrid } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
 import { Terminal } from "@/components/sections/Terminal";
+import { TicTacToe } from "@/components/sections/TicTacToe";
 import { Contact } from "@/components/sections/Contact";
 import { SectionHeading, Serif } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -24,7 +25,7 @@ export default function Home() {
         <section
           id="projects"
           aria-labelledby="projects-title"
-          className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32"
+          className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20"
         >
           <SectionHeading
             index="03"
@@ -48,22 +49,23 @@ export default function Home() {
         <section
           id="terminal"
           aria-labelledby="terminal-title"
-          className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32"
+          className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20"
         >
           <SectionHeading
             index="05"
-            file="terminal"
+            file="playground"
             title={
               <span id="terminal-title">
-                Prefer the <Serif>command line?</Serif> So do I.
+                Take a <Serif>break</Serif> — explore or play.
               </span>
             }
           >
-            A small easter egg: a working shell for exploring my portfolio. Start with{" "}
-            <code className="font-mono text-signal">help</code>.
+            A working shell for exploring my portfolio (start with <code className="font-mono text-signal">help</code>),
+            and a quick game of tic-tac-toe against a bot I wrote. Try beating the unbeatable one.
           </SectionHeading>
-          <Reveal>
+          <Reveal className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <Terminal />
+            <TicTacToe />
           </Reveal>
         </section>
 

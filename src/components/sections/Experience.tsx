@@ -13,7 +13,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32"
+      className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20"
     >
       <SectionHeading
         index="04"

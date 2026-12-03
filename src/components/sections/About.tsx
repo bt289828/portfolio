@@ -5,7 +5,7 @@ import { SectionHeading, Serif } from "@/components/ui/SectionHeading";
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+    <section id="about" aria-labelledby="about-title" className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
       <SectionHeading
         index="01"
         file="about.md"
@@ -38,7 +38,7 @@ export function About() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-16">
+      <Reveal className="mt-10">
         <dl
           aria-label="Impact in numbers"
           className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3 lg:grid-cols-6"

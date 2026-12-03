@@ -37,7 +37,7 @@ export const profile = {
   location: "Noida, Uttar Pradesh, India",
   timezone: "Asia/Kolkata",
   email: "bharatsinghdev7@gmail.com",
-  /** As stated on the résumé. */
+  /** As stated on the resume. */
   yearsOfExperience: 5,
   summary:
     "Full stack developer with 5 years of shipping scalable web applications across Angular, React, Next.js, Node.js and NestJS. I own features from the PostgreSQL schema to the pixel — REST APIs, business logic, auth, payments, media delivery on AWS S3 + CloudFront — and I care about performance, clean architecture and teams that ship.",
@@ -48,7 +48,7 @@ export const profile = {
    * profile card shows a monogram.
    */
   photo: "/bharat.webp" as string | undefined,
-  /** Optional résumé PDF in /public (e.g. "/bharat-resume.pdf"). The button only renders when set. */
+  /** Optional resume PDF in /public (e.g. "/bharat-resume.pdf"). The button only renders when set. */
   resumeUrl: "/bharat-resume.pdf" as string | undefined,
   intro:
     "I build web applications end to end — from the database schema and APIs to the interface people actually use. Five years in, I work across Angular, React, Next.js, Node.js and NestJS.",
@@ -347,32 +347,84 @@ export const skillGroups: readonly SkillGroup[] = [
   },
 ];
 
-/** Angular journey — every major version line touched in production. */
-export const angularLineage = {
-  versions: [
-    { id: "AngularJS", note: "Where it started — 1.x, $scope & directives" },
-    { id: "v10", note: "Strict mode, typed foundations" },
-    { id: "v11", note: "Faster builds, stricter types" },
-    { id: "v12", note: "Ivy everywhere, View Engine sunset" },
-    { id: "v13", shipped: true, note: "Recruitment platform" },
-    { id: "v14", shipped: true, note: "Construction web app · typed forms" },
-    { id: "v15", note: "Standalone APIs go stable" },
-    { id: "v16", note: "Signals arrive" },
-    { id: "v17", shipped: true, note: "AI construction suite · new control flow" },
-    { id: "v18", note: "Zoneless preview · stable Material 3" },
-    { id: "Latest", note: "Signals-first, zoneless by default" },
-  ],
-  modern: [
-    "Signals & computed()",
-    "Standalone components",
-    "@if / @for control flow",
-    "@defer deferrable views",
-    "Zoneless change detection",
-    "resource() / httpResource",
-    "SSR & incremental hydration",
-    "RxJS interop",
-  ],
-} as const;
+/** One stop on the tech journey: what I built and with which front- and back-end tools. */
+export interface Milestone {
+  when: string;
+  title: string;
+  text: string;
+  front: readonly string[];
+  back: readonly string[];
+  /** Project slug this stop links to, if any. */
+  project?: string;
+  now?: boolean;
+}
+
+/** My tech journey, newest first — scrolling down goes back in time. */
+export const journey: readonly Milestone[] = [
+  {
+    when: "Today",
+    title: "Latest Angular, React & Next.js",
+    text: "Keeping pace with signals-first, zoneless Angular and the React 19 / Next.js App Router era — this site runs on it.",
+    front: ["Angular (latest)", "Signals", "Zoneless", "@defer", "React 19", "Next.js App Router", "Server Components"],
+    back: ["NestJS", "Node.js", "PostgreSQL", "AWS"],
+    now: true,
+  },
+  {
+    when: "2026",
+    title: "Multi-tenant SaaS on Next.js + NestJS",
+    text: "Digital Signage CMS — tenant-isolated data, role-based access, media pipelines and scheduled content.",
+    front: ["Next.js", "TypeScript"],
+    back: ["NestJS", "Prisma", "PostgreSQL", "AWS S3", "CloudFront", "OAuth 2.0", "JWT"],
+    project: "signage-cms",
+  },
+  {
+    when: "2025",
+    title: "Into fintech with React & Next.js",
+    text: "Credit Scoring Platform — subscription billing, bank-data ingestion and credit-score workflows.",
+    front: ["Next.js", "React", "shadcn/ui", "Tailwind CSS"],
+    back: ["NestJS", "PostgreSQL", "Stripe", "Quilt"],
+    project: "credit-scoring",
+  },
+  {
+    when: "2025",
+    title: "Full-stack Angular + Node.js",
+    text: "One Heart Cleaning Platform — bookings, scheduling and operations end to end.",
+    front: ["Angular", "Angular Material", "Bootstrap"],
+    back: ["Node.js", "MongoDB", "Mongoose"],
+    project: "one-heart",
+  },
+  {
+    when: "2024",
+    title: "AI products with Angular 17",
+    text: "AI-Driven Construction Management — OpenAI-powered estimation on the new control flow and standalone APIs.",
+    front: ["Angular 17", "Standalone components", "@if / @for", "Tailwind CSS"],
+    back: ["Node.js", "MongoDB", "OpenAI API", "Docker"],
+    project: "ai-construction",
+  },
+  {
+    when: "2023",
+    title: "Typed forms & reactive UIs",
+    text: "Construction Management Web App — Angular 14 typed forms and RxJS-driven data flows.",
+    front: ["Angular 14", "Typed forms", "RxJS", "Angular Material"],
+    back: ["REST APIs"],
+    project: "construction-web",
+  },
+  {
+    when: "2022",
+    title: "First production platform",
+    text: "Joined Cloud Analogy and shipped the Recruitment Management Platform; first AWS deployments.",
+    front: ["Angular 13", "Angular Material", "Bootstrap"],
+    back: ["Node.js", "Express", "MongoDB", "AWS EC2", "SES", "SQS"],
+    project: "recruitment",
+  },
+  {
+    when: "2018 — 2022",
+    title: "Where it started",
+    text: "B.Tech in Computer Science — JavaScript fundamentals, AngularJS 1.x, then Angular 10–12.",
+    front: ["JavaScript", "HTML & CSS", "AngularJS", "Angular 10–12"],
+    back: ["SQL"],
+  },
+];
 
 export const experience = [
   {
@@ -477,7 +529,7 @@ export const sections = [
   { id: "skills", label: "Skills", nav: true },
   { id: "projects", label: "Projects", nav: true },
   { id: "experience", label: "Experience", nav: true },
-  { id: "terminal", label: "Terminal", nav: false },
+  { id: "terminal", label: "Playground", nav: false },
   { id: "contact", label: "Contact", nav: true },
 ] as const;
 

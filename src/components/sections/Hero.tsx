@@ -29,7 +29,7 @@ const LETTER_STAGGER_MS = 55;
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-10 md:pt-32 md:pb-16">
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-14 px-5 md:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center">
         <div>
           <HeroReveal>
@@ -94,7 +94,7 @@ export function Hero() {
                   className="group inline-flex items-center gap-2 rounded-full border border-line-2 px-6 py-3 text-sm text-fg transition-colors hover:border-signal/50"
                 >
                   <Download size={16} className="transition-transform group-hover:translate-y-0.5" aria-hidden />
-                  Download résumé
+                  Download Resume
                 </a>
               )}
             </div>

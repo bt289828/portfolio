@@ -17,7 +17,7 @@ export function SectionHeading({
   children?: ReactNode;
 }) {
   return (
-    <Reveal className="mb-12 md:mb-16">
+    <Reveal className="mb-8 md:mb-12">
       <p className="mb-5 flex items-center gap-3 font-mono text-xs text-fg-3">
         <span className="text-signal">{index}</span>
         <span className="h-px w-8 reveal-grow-x bg-signal/60" aria-hidden />

@@ -1,18 +1,9 @@
 import { ArrowUpRight, Cloud, Database, GitBranch, Layers, Network, Server, Sparkles } from "lucide-react";
 import { GoogleIcon } from "@/components/ui/BrandIcons";
 import type { ComponentType } from "react";
-import {
-  angularLineage,
-  angularProjectCount,
-  certification,
-  domains,
-  numberWord,
-  projectCountFor,
-  projects,
-  skillGroups,
-  type SkillGroupId,
-} from "@/content/profile";
+import { certification, domains, projectCountFor, projects, skillGroups, type SkillGroupId } from "@/content/profile";
 import { Reveal } from "@/components/ui/Reveal";
+import { Journey } from "./Journey";
 import { SectionHeading, Serif } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 
@@ -39,7 +30,7 @@ const span: Record<SkillGroupId, string> = {
 
 export function Stack() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+    <section id="skills" aria-labelledby="skills-title" className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
       <SectionHeading
         index="02"
         file="skills.ts"
@@ -100,78 +91,8 @@ export function Stack() {
 
       <Certification />
       <Domains />
-      <AngularLineage />
+      <Journey />
     </section>
-  );
-}
-
-function AngularLineage() {
-  const { versions, modern } = angularLineage;
-  return (
-    <Reveal className="mt-4">
-      <article
-        aria-labelledby="angular-title"
-        className="relative overflow-hidden rounded-2xl border border-line bg-[linear-gradient(135deg,rgb(221_0_49/0.10),transparent_45%)] p-6 md:p-10"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-xl">
-            <p className="font-mono text-xs tracking-[0.2em] text-[#ff4f6e] uppercase">Deep dive</p>
-            <h3 id="angular-title" className="mt-3 text-3xl font-medium tracking-tight text-fg md:text-4xl">
-              Angular, from <Serif>AngularJS</Serif> to today.
-            </h3>
-            <p className="mt-4 text-fg-2">
-              {numberWord(angularProjectCount)} production Angular platforms shipped, hands-on with every major from v10
-              to v18 — and keeping pace with today&apos;s signals-first, zoneless Angular.
-            </p>
-          </div>
-          <p className="font-mono text-6xl font-medium tracking-tighter text-fg/10 md:text-8xl" aria-hidden>
-            ng
-          </p>
-        </div>
-
-        {/* Version rail */}
-        <ol
-          role="list"
-          // Scrollable below lg — focusable so keyboard users can scroll it.
-          tabIndex={0}
-          className="relative mt-10 flex [scrollbar-width:thin] gap-2 overflow-x-auto mask-fade-x pb-4 lg:overflow-visible lg:[mask-image:none]"
-          aria-label="Angular versions used"
-        >
-          {versions.map((v, i) => {
-            const last = i === versions.length - 1;
-            const shipped = "shipped" in v && v.shipped;
-            return (
-              <li key={v.id} className="w-40 shrink-0 lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink">
-                <div className="mb-3 flex items-center gap-2">
-                  <span
-                    className={cn(
-                      "size-2.5 shrink-0 rounded-full border",
-                      last
-                        ? "animate-pulse-dot border-signal bg-signal"
-                        : shipped
-                          ? "border-[#ff4f6e] bg-[#ff4f6e]"
-                          : "border-fg-3 bg-ink",
-                    )}
-                    aria-hidden
-                  />
-                  <span className="h-px flex-1 bg-line-2" aria-hidden />
-                </div>
-                <p className={cn("font-mono text-sm", last ? "text-signal" : "text-fg")}>{v.id}</p>
-                <p className="mt-1 text-xs leading-snug text-fg-3">{v.note}</p>
-              </li>
-            );
-          })}
-        </ol>
-
-        <ul role="list" className="mt-6 flex flex-wrap gap-2" aria-label="Modern Angular capabilities">
-          {modern.map((m) => (
-            <li key={m} className="rounded-full border border-line-2 bg-ink/60 px-3 py-1 font-mono text-xs text-fg-2">
-              {m}
-            </li>
-          ))}
-        </ul>
-      </article>
-    </Reveal>
   );
 }
 
@@ -205,7 +126,7 @@ function Certification() {
 
 function Domains() {
   return (
-    <div className="mt-20">
+    <div className="mt-12">
       <Reveal>
         <h3 className="text-3xl font-medium tracking-tight text-fg md:text-4xl">
           Domains I&apos;ve <Serif>shipped in.</Serif>

@@ -52,6 +52,6 @@ Vercel URL is used for canonical links and OG metadata.
 
 - **Photo:** `public/bharat.webp`, referenced by `photo` in `src/content/profile.ts`. The social card uses a
   square crop at `assets/og-photo.jpg`.
-- **Résumé:** `public/bharat-resume.pdf`, referenced by `resumeUrl`. It is public, so keep personal details you
+- **Resume:** `public/bharat-resume.pdf`, referenced by `resumeUrl`. It is public, so keep personal details you
   don't want indexed out of it.
 - **Certification & domains:** `certification` and `domains` in `src/content/profile.ts` drive the Skills section.

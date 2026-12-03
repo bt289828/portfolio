@@ -86,7 +86,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             {
               id: "resume",
               group: "Actions" as const,
-              label: "Download résumé",
+              label: "Download Resume",
               hint: "PDF",
               icon: <Download size={15} />,
               run: () => {

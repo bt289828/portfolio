@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { angularLineage, certification, experience, profile, projects, skillGroups } from "@/content/profile";
+import { certification, experience, profile, projects, journey, skillGroups } from "@/content/profile";
 
 type Line = { id: number; node: ReactNode };
 
@@ -35,7 +35,7 @@ const HELP: readonly [string, string][] = [
   ["ls", "list projects"],
   ["cat <project>", "read a project's README"],
   ["stack", "print the tech stack"],
-  ["angular", "the Angular journey"],
+  ["journey", "my tech journey, newest first"],
   ["experience", "career log"],
   ["contact", "ways to reach me"],
   ["history", "previous commands"],
@@ -51,6 +51,7 @@ const COMMANDS = [
   "open",
   "stack",
   "skills",
+  "journey",
   "angular",
   "experience",
   "contact",
@@ -138,11 +139,16 @@ function run(input: string, history: readonly string[]): ReactNode | "clear" {
           ))}
         </div>
       );
+    case "journey":
     case "angular":
       return (
         <div className="space-y-1">
-          <p>{angularLineage.versions.map((v) => v.id).join(" → ")}</p>
-          <p className="text-fg-2">modern: {angularLineage.modern.join(", ")}</p>
+          {journey.map((m) => (
+            <p key={m.when + m.title}>
+              <Accent>{m.when.padEnd(12, " ")}</Accent>
+              {m.title} <Muted>— {[...m.front, ...m.back].slice(0, 5).join(", ")}</Muted>
+            </p>
+          ))}
         </div>
       );
     case "experience":
@@ -323,7 +329,7 @@ export function Terminal() {
     }
   };
 
-  const suggestions = ["help", "whoami", "ls", `cat ${projects[0].slug}`, "angular", "sudo hire-bharat"];
+  const suggestions = ["help", "whoami", "ls", `cat ${projects[0].slug}`, "journey", "sudo hire-bharat"];
 
   return (
     <div className="overflow-hidden rounded-2xl border border-line-2 bg-ink-2 shadow-[0_40px_140px_-60px_rgb(94_225_255/0.25)]">

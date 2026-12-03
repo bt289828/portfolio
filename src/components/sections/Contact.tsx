@@ -16,7 +16,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-36"
+      className="relative mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-24"
     >
       <Reveal>
         <p className="mb-6 flex items-center gap-3 font-mono text-xs text-fg-3">
@@ -57,7 +57,7 @@ export function Contact() {
       <Reveal>
         <ul
           role="list"
-          className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
         >
           {links.map(({ label, sub, href, Icon }) => (
             <li key={label}>
